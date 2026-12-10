@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ClaimsPortal.Application/ClaimsPortal.Application.csproj" />
+    <Project Path="src/ClaimsPortal.Domain/ClaimsPortal.Domain.csproj" />
+    <Project Path="src/ClaimsPortal.Infrastructure/ClaimsPortal.Infrastructure.csproj" />
+    <Project Path="src/ClaimsPortal.Web/ClaimsPortal.Web.csproj" />
+  </Folder>
+</Solution>
