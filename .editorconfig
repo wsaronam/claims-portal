@@ -1,0 +1,6 @@
+root = true
+
+
+# Test names like Method_Scenario_Result are the normal convention.
+[tests/**.cs]
+dotnet_diagnostic.CA1707.severity = none

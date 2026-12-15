@@ -5,4 +5,7 @@
     <Project Path="src/ClaimsPortal.Infrastructure/ClaimsPortal.Infrastructure.csproj" />
     <Project Path="src/ClaimsPortal.Web/ClaimsPortal.Web.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ClaimsPortal.UnitTests/ClaimsPortal.UnitTests.csproj" />
+  </Folder>
 </Solution>
