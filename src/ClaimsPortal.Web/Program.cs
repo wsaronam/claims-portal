@@ -1,6 +1,13 @@
+using ClaimsPortal.Infrastructure;
+
+
+
+
 var builder = WebApplication.CreateBuilder(args);
 
+
 // Add services to the container.
+builder.Services.AddInfrastructure();
 builder.Services.AddRazorPages();
 
 var app = builder.Build();
@@ -23,4 +30,4 @@ app.MapStaticAssets();
 app.MapRazorPages()
    .WithStaticAssets();
 
-app.Run();
+await app.RunAsync();
