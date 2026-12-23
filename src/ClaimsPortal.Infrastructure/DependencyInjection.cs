@@ -1,6 +1,8 @@
 using ClaimsPortal.Infrastructure.Persistence;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using ClaimsPortal.Application.Claims;
+using ClaimsPortal.Infrastructure.Claims;
 
 namespace ClaimsPortal.Infrastructure;
 
@@ -17,6 +19,8 @@ public static class DependencyInjection
             .ValidateDataAnnotations()
             .ValidateOnStart();
 
+        services.AddScoped<IClaimRepository, ClaimRepository>();
+        
         return services;
     }
 }
