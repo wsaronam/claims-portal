@@ -1,0 +1,68 @@
+@page
+@model ClaimsPortal.Web.Pages.Claims.FileModel
+@{
+    ViewData["Title"] = "File a claim";
+}
+
+
+<h1>File an auto claim</h1>
+
+@if (Model.FiledClaimNumber is not null)
+{
+    <div class="alert alert-success" role="status">
+        Your claim was filed. Your claim number is <strong>@Model.FiledClaimNumber</strong>.
+        Keep it for your records.
+    </div>
+}
+
+<form method="post" class="col-md-8">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+    <div class="row">
+        <div class="col-sm-6 mb-3">
+            <label asp-for="Input.PolicyId" class="form-label"></label>
+            <input asp-for="Input.PolicyId" class="form-control" />
+            <span asp-validation-for="Input.PolicyId" class="text-danger"></span>
+        </div>
+        <div class="col-sm-6 mb-3">
+            <label asp-for="Input.VehicleId" class="form-label"></label>
+            <input asp-for="Input.VehicleId" class="form-control" />
+            <span asp-validation-for="Input.VehicleId" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.LossDate" class="form-label"></label>
+        <input asp-for="Input.LossDate" class="form-control" />
+        <span asp-validation-for="Input.LossDate" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.LossLocation" class="form-label"></label>
+        <input asp-for="Input.LossLocation" class="form-control" />
+        <span asp-validation-for="Input.LossLocation" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Description" class="form-label"></label>
+        <textarea asp-for="Input.Description" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Input.Description" class="text-danger"></span>
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="Input.InjuriesReported" class="form-check-input" />
+        <label asp-for="Input.InjuriesReported" class="form-check-label"></label>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.EstimatedAmount" class="form-label"></label>
+        <input asp-for="Input.EstimatedAmount" class="form-control" />
+        <span asp-validation-for="Input.EstimatedAmount" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit claim</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
