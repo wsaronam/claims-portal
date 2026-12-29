@@ -20,6 +20,7 @@ public sealed class ClaimRepository(IOptions<DatabaseOptions> options) : IClaimR
 
     private readonly string _connectionString = options.Value.ConnectionString;
 
+
     public async Task<FiledClaim> FileAsync(FileClaimCommand command, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(command);
@@ -57,6 +58,62 @@ public sealed class ClaimRepository(IOptions<DatabaseOptions> options) : IClaimR
         }
     }
 
+    public async Task<ClaimDetails?> GetByNumberAsync(ClaimNumber claimNumber, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(claimNumber);
+
+        var parameters = new DynamicParameters();
+        parameters.Add("@ClaimNumber", claimNumber.Value, DbType.AnsiString, size: 20);
+
+        var sqlCommand = new CommandDefinition(
+            "dbo.Claim_GetByNumber",
+            parameters,
+            commandType: CommandType.StoredProcedure,
+            cancellationToken: cancellationToken);
+
+        await using var connection = new SqlConnection(_connectionString);
+        var row = await connection.QuerySingleOrDefaultAsync<ClaimDetailsRow>(sqlCommand);
+
+        if (row is null)
+        {
+            return null;
+        }
+
+        var status = (ClaimStatus)row.Status;
+        if (!Enum.IsDefined(status))
+        {
+            throw new InvalidOperationException($"Claim {claimNumber} has unknown status {row.Status}.");
+        }
+
+        return new ClaimDetails(
+            claimNumber,
+            status,
+            DateOnly.FromDateTime(row.LossDate),
+            row.LossLocation,
+            row.Description,
+            row.InjuriesReported,
+            row.EstimatedAmount,
+            DateTime.SpecifyKind(row.SubmittedAtUtc, DateTimeKind.Utc),
+            row.PolicyNumber,
+            $"{row.ModelYear} {row.Make} {row.Model}");
+    }
+
+
     /// <summary>The exact shape of the row the procedure returns.</summary>
     private sealed record FiledClaimRow(int ClaimId, string ClaimNumber);
+
+    /// <summary>The exact shape of the row Claim_GetByNumber returns. C# types must match the SQL types.</summary>
+    private sealed record ClaimDetailsRow(
+        string ClaimNumber,
+        byte Status,
+        DateTime LossDate,
+        string LossLocation,
+        string Description,
+        bool InjuriesReported,
+        decimal? EstimatedAmount,
+        DateTime SubmittedAtUtc,
+        string PolicyNumber,
+        short ModelYear,
+        string Make,
+        string Model);
 }

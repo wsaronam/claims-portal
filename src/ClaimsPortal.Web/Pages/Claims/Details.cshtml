@@ -1,0 +1,62 @@
+@page
+@model ClaimsPortal.Web.Pages.Claims.DetailsModel
+@{
+    ViewData["Title"] = "Look up a claim";
+}
+
+
+
+
+<h1>Look up a claim</h1>
+
+<form method="get" class="row g-2 mb-4 col-md-8">
+    <div class="col-sm-8">
+        <label asp-for="Number" class="visually-hidden">Claim number</label>
+        <input asp-for="Number" class="form-control" placeholder="AUT-2026-000123" />
+        <span asp-validation-for="Number" class="text-danger"></span>
+    </div>
+    <div class="col-sm-4">
+        <button type="submit" class="btn btn-primary w-100">Search</button>
+    </div>
+</form>
+
+@if (Model.Claim is { } claim)
+{
+    <div class="card col-md-8">
+        <div class="card-header d-flex justify-content-between">
+            <strong>@claim.ClaimNumber</strong>
+            <span class="badge bg-secondary">@claim.Status</span>
+        </div>
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Policy</dt>
+                <dd class="col-sm-8">@claim.PolicyNumber</dd>
+
+                <dt class="col-sm-4">Vehicle</dt>
+                <dd class="col-sm-8">@claim.Vehicle</dd>
+
+                <dt class="col-sm-4">Date of loss</dt>
+                <dd class="col-sm-8">@claim.LossDate.ToString("MMMM d, yyyy", System.Globalization.CultureInfo.InvariantCulture)</dd>
+
+                <dt class="col-sm-4">Location</dt>
+                <dd class="col-sm-8">@claim.LossLocation</dd>
+
+                <dt class="col-sm-4">What happened</dt>
+                <dd class="col-sm-8">@claim.Description</dd>
+
+                <dt class="col-sm-4">Injuries reported</dt>
+                <dd class="col-sm-8">@(claim.InjuriesReported ? "Yes" : "No")</dd>
+
+                <dt class="col-sm-4">Estimated cost</dt>
+                <dd class="col-sm-8">@(claim.EstimatedAmount?.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("en-US")) ?? "Not provided")</dd>
+
+                <dt class="col-sm-4">Submitted (UTC)</dt>
+                <dd class="col-sm-8">@claim.SubmittedAtUtc.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture)</dd>
+            </dl>
+        </div>
+    </div>
+}
+else if (Model.Searched && ModelState.IsValid)
+{
+    <div class="alert alert-warning col-md-8" role="status">No claim found with that number.</div>
+}
