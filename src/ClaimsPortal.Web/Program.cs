@@ -1,6 +1,8 @@
 using ClaimsPortal.Infrastructure;
 using ClaimsPortal.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using ClaimsPortal.Infrastructure.Identity;
+using Microsoft.AspNetCore.Identity;
 
 
 
@@ -11,6 +13,20 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddInfrastructure();
 builder.Services.AddRazorPages();
+// Logins: ASP.NET Core Identity with roles, storing users in the auth.* tables.
+builder.Services.AddDefaultIdentity<IdentityUser>(options =>
+    {
+        options.Password.RequiredLength = 12;
+        options.User.RequireUniqueEmail = true;
+
+        options.Lockout.MaxFailedAccessAttempts = 5;
+        options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
+
+        // TODO (Phase 6): require email confirmation once we can send emails.
+        options.SignIn.RequireConfirmedAccount = false;
+    })
+    .AddRoles<IdentityRole>()
+    .AddEntityFrameworkStores<AuthDbContext>();
 
 
 // Health checks: lets servers and monitoring tools ask "is this app OK?"
@@ -29,10 +45,10 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+
 app.UseHttpsRedirection();
-
 app.UseRouting();
-
+app.UseAuthentication();
 app.UseAuthorization();
 
 
